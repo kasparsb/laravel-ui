@@ -93,6 +93,95 @@ package components (`<x-ui::button>`, `<x-ui::card>`, `<x-ui::checkbox>` …)
 for quick visual checks. Note the package uses the `<x-ui::component>`
 (double-colon) tag syntax.
 
+**Important:** do not define a `/` route in the sandbox app. When examples
+are enabled the package registers its own `/` route; a duplicate in the host
+app would overwrite it (RouteCollection is keyed by method+uri).
+
+## Examples (dev mode)
+
+All component usage examples live in the package repo under `examples/`
+(migrated from the old Laravel 10 dev environment on note2
+`/var/www/laravelpackage`). They are **not registered by default**.
+
+### Enabling
+
+Add to the config (or publish `config/ui.php` and edit it):
+
+```php
+// src/config/ui.php
+'dev_examples' => env('UI_DEV_EXAMPLES', false),
+```
+
+```dotenv
+# sandbox/.env
+UI_DEV_EXAMPLES=true
+```
+
+When `ui.dev_examples` is true, `UiServiceProvider::bootExamples()`:
+
+- adds `examples/views` to the default view location (example views use
+  unqualified names like `@extends('layout')`, so no namespace is used)
+- registers `examples/routes/web.php` (~80 example routes)
+- loads `examples/database/migrations` (products, projects tables)
+- registers `Kasparsb\Ui\Examples\View\Components` as `<x-ui-examples.*>`
+- switches pagination to the bootstrap-4 views overridden in
+  `examples/views/vendor/pagination`
+
+Example PHP classes live under the `Kasparsb\Ui\Examples\` namespace
+(mapped in the package `composer.json` PSR-4 autoload to `examples/src/`).
+
+### Example pages
+
+With the flag on, browse e.g.:
+
+```
+/                 index with links to all examples
+/buttons          button variants
+/fields           form fields
+/table            table component
+/calendar         calendar components
+/dropdown-menu    dropdown menus (+ configuration/position/buttons)
+/repeatable       repeatable fieldsets
+/pagination       pagination
+/avatars          avatar component
+/lazy-load        lazy loading blocks
+/form             forms (incl. file upload, validation)
+/showcase         js-split / fragment showcase
+```
+
+### Environment-specific examples
+
+Some examples need database connections that only exist on the old server:
+
+- `/optionslist`, `/options-single` — need an `ipinfo` connection
+  (returns 503 with an explanatory message when missing)
+- `/la`, `/la/{postId}` — need a `pgsql` connection with a `posts` table
+  (will fail to connect when missing)
+
+These are kept as-is from the original environment; configure the connections
+in the host app's `config/database.php` / `.env` if you want them working.
+
+### Tabler icons
+
+Examples reference `x-tabler-*` icons from `ryangjchandler/blade-tabler-icons`,
+which does not support Laravel 13. Placeholder stub components are provided in
+`examples/views/components/tabler-*.blade.php` (generic outline squares) so the
+examples render without the package. Replace with the real package if/when it
+supports the current Laravel version.
+
+### Other adaptations made during migration
+
+- `App\*` namespaces rewritten to `Kasparsb\Ui\Examples\*`
+- `logout` route stub added (originally from the separate `kasparsb/auth`
+  package; example menus reference `route('logout')`)
+- removed leftover `dump()`/`dd()` debug code from `Helpers::registerFieldSelectOptionsRoute()`
+  and `ProductsFieldSelect` (ported from uncommitted changes on note2)
+- `dom-helpers.min.js` and `images/unnamed.webp` copied from the old server's
+  `public/` into `examples/public/` — copy them into the host app's `public/`
+  (done in the sandbox already)
+- `ProductSeeder` seeds 434 products for field-select examples:
+  `php artisan db:seed --class="Kasparsb\Ui\Examples\Database\Seeders\ProductSeeder"`
+
 ## Frontend build
 
 The package ships prebuilt assets in `public/dist/`, but when JS/LESS sources

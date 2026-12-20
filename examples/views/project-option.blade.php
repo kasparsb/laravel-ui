@@ -1,0 +1,1 @@
+<x-ui::option :value="$project->id">{{ $project->name }}</x-ui::option>

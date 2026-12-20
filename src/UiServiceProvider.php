@@ -3,6 +3,7 @@
 namespace Kasparsb\Ui;
 
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 
 use Kasparsb\Ui\Helpers;
@@ -72,5 +73,32 @@ class UiServiceProvider extends ServiceProvider
         view()->share('ui_package_version', $packageJson->version);
         view()->share('ui_cache_buster', $cacheBuster);
         view()->share('ui_script_loader_file', __DIR__.'/../public/dist/components/ScriptLoader.min-'.$packageJson->version.'.js');
+
+        if (config('ui.dev_examples')) {
+            $this->bootExamples();
+        }
+    }
+
+    /**
+     * Dev only: registers example routes, views, migrations
+     * and components from the examples/ directory.
+     *
+     * Enable with UI_DEV_EXAMPLES=true. Never in production.
+     */
+    protected function bootExamples(): void
+    {
+        // Example views use unqualified names (layout, index, parts.* etc),
+        // so they are added to the default view location instead of a namespace
+        $this->app->make('view')->addLocation(__DIR__.'/../examples/views');
+
+        $this->loadRoutesFrom(__DIR__.'/../examples/routes/web.php');
+
+        $this->loadMigrationsFrom(__DIR__.'/../examples/database/migrations');
+
+        Blade::componentNamespace('Kasparsb\\Ui\\Examples\\View\\Components', 'ui-examples');
+
+        // Examples use overridden bootstrap-4 pagination views
+        // from examples/views/vendor/pagination
+        Paginator::useBootstrapFour();
     }
 }

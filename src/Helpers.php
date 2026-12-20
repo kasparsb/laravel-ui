@@ -241,4 +241,15 @@ class Helpers
 
         return false;
     }
+
+
+    public $routes = [];
+    public function registerFieldSelectOptionsRoute($routePath, $viewName) {
+
+        $route = \Illuminate\Support\Facades\Route::get($routePath, function(\Illuminate\Http\Request $req){
+            // Meklējam single
+        });
+        $this->routes[$route->uri] = $viewName;
+
+    }
 }
