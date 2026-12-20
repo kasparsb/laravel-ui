@@ -66,6 +66,20 @@
             </x-slot:sufix>
         </x-ui::field-text>
 
+        <x-ui::field-text
+            label="Username"
+            description="max-length and min-length (3-20 characters)"
+            name="username"
+            :max-length="20"
+            :min-length="3" />
+
+        <x-ui::field-text
+            label="Invalid length is ignored"
+            description="max-length='-5' and min-length='abc' are not rendered (HTML spec: invalid values are ignored)"
+            name="username2"
+            max-length="-5"
+            min-length="abc" />
+
         {{-- ================= textarea ================= --}}
         <x-ui::title class="t-4">Field textarea</x-ui::title>
 
@@ -87,6 +101,12 @@
             error-message="Textarea is required"
             :has-error="true" />
 
+        <x-ui::field-textarea
+            label="Comment"
+            description="Textarea with max-length (280)"
+            name="comment"
+            :max-length="280" />
+
         {{-- ================= password ================= --}}
         <x-ui::title class="t-4">Field password</x-ui::title>
 
@@ -101,6 +121,12 @@
             name="password"
             error-message="Password is too short"
             :has-error="true" />
+
+        <x-ui::field-password
+            label="Password"
+            description="Password with min-length (8)"
+            name="password2"
+            :min-length="8" />
 
         {{-- ================= select ================= --}}
         <x-ui::title class="t-4">Field select</x-ui::title>

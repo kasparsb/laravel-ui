@@ -8,6 +8,7 @@ use Illuminate\View\Component;
 use Illuminate\Http\Request;
 use Kasparsb\Ui\Traits\Menuable;
 use Kasparsb\Ui\ComponentWithError;
+use Kasparsb\Ui\ComponentWithLengthLimits;
 use Kasparsb\Ui\ComponentWithRequestOldValue;
 
 
@@ -15,6 +16,7 @@ class FieldText extends Component
 {
     use Menuable;
     use ComponentWithError;
+    use ComponentWithLengthLimits;
     use ComponentWithRequestOldValue;
 
     public function __construct(
@@ -28,6 +30,9 @@ class FieldText extends Component
         public $model=null,
         public $disabled=false,
         public $readonly=false,
+        // HTML maxlength/minlength. Tikai nenegatīvs vesels skaitlis, citādi atribūts netiek renderēts (spec: vērtība tiek ignorēta)
+        public $maxLength=null,
+        public $minLength=null,
 
         public $errorMessage='',
         public $hasError=false,
@@ -74,6 +79,8 @@ class FieldText extends Component
         $this->setError();
 
         $this->setMenuDefaults();
+
+        $this->setLengthLimits();
     }
 
     public function render(): View|Closure|string

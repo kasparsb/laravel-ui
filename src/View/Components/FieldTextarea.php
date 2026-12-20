@@ -7,12 +7,14 @@ use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use Illuminate\Http\Request;
 use Kasparsb\Ui\ComponentWithError;
+use Kasparsb\Ui\ComponentWithLengthLimits;
 use Kasparsb\Ui\ComponentWithRequestOldValue;
 
 class FieldTextarea extends Component
 {
 
     use ComponentWithError;
+    use ComponentWithLengthLimits;
     use ComponentWithRequestOldValue;
 
     public function __construct(
@@ -26,6 +28,9 @@ class FieldTextarea extends Component
         public $model=null,
         public $disabled=false,
         public $readonly=false,
+        // HTML maxlength/minlength. Tikai nenegatīvs vesels skaitlis, citādi atribūts netiek renderēts (spec: vērtība tiek ignorēta)
+        public $maxLength=null,
+        public $minLength=null,
 
         public $errorMessage='',
         public $hasError=false,
@@ -43,6 +48,8 @@ class FieldTextarea extends Component
             }
         }
         $this->setError();
+
+        $this->setLengthLimits();
     }
 
     public function render(): View|Closure|string

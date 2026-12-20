@@ -95,6 +95,12 @@
             name="{{ $name }}"
             value="{{ $value }}"
             placeholder="{{ $placeholder }}"
+            @if ($maxLength !== null)
+            maxlength="{{ $maxLength }}"
+            @endif
+            @if ($minLength !== null)
+            minlength="{{ $minLength }}"
+            @endif
             @disabled($disabled)
             @readonly($readonly)
             />
