@@ -191,6 +191,14 @@ Route::get('/fields', function(Request $req) {
 
 })->name('fields');
 
+Route::get('/field-components', function(Request $req) {
+
+    return view('field-components', [
+        'activeMenu' => 'field-components',
+    ]);
+
+})->name('field-components');
+
 Route::get('/field-select-empty-state', function(Request $req) {
 
     return view('field-select-empty-state', [

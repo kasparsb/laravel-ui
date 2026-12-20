@@ -60,6 +60,10 @@
             'label' => 'Fields',
             'icon' => 'tabler-building-circus',
         ],
+        'field-components' => [
+            'label' => 'Field components',
+            'icon' => 'tabler-tool',
+        ],
         'field-select-empty-state' => [
             'label' => 'Field select empty state',
             'icon' => 'tabler-building-circus',
