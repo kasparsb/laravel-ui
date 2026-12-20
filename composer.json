@@ -1,7 +1,9 @@
 {
     "name": "kasparsb/ui",
     "description": "UI",
-    "require": {},
+    "require": {
+        "secondnetwork/blade-tabler-icons": "^3.60"
+    },
     "autoload": {
         "psr-4": {
             "Kasparsb\\Ui\\": "src/",

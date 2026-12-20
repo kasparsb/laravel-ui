@@ -163,11 +163,17 @@ in the host app's `config/database.php` / `.env` if you want them working.
 
 ### Tabler icons
 
-Examples reference `x-tabler-*` icons from `ryangjchandler/blade-tabler-icons`,
-which does not support Laravel 13. Placeholder stub components are provided in
-`examples/views/components/tabler-*.blade.php` (generic outline squares) so the
-examples render without the package. Replace with the real package if/when it
-supports the current Laravel version.
+Examples and some package components reference `x-tabler-*` icons from the
+`secondnetwork/blade-tabler-icons` package (built on `blade-ui-kit/blade-icons`).
+The host app must have it installed when examples are enabled:
+
+```bash
+cd sandbox && composer require secondnetwork/blade-tabler-icons
+```
+
+The package registers `<x-tabler-*>` components automatically (set prefix
+`tabler-`). If components are not found after install, refresh the icons
+manifest: `php artisan icons:clear`.
 
 ### Other adaptations made during migration
 
