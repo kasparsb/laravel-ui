@@ -615,7 +615,7 @@ Route::post('/fileupload', function(Request $req) {
         'filename' => $fileName,
     ];
 
-})->name('fileupload');
+})->name('fileupload.post');
 
 
 Route::post('/postvalidate', function(\Kasparsb\Ui\Examples\Http\Requests\ValidateFormRequest $req) {
