@@ -74,6 +74,12 @@
             :min-length="3" />
 
         <x-ui::field-text
+            label="Code"
+            description="maxLength=5"
+            name="code"
+            :max-length="5" />
+
+        <x-ui::field-text
             label="Invalid length is ignored"
             description="max-length='-5' and min-length='abc' are not rendered (HTML spec: invalid values are ignored)"
             name="username2"
